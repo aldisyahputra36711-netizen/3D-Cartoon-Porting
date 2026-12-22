@@ -67,3 +67,13 @@ Diff lengkap: `PORT_CHANGES.diff` (18 file). Kode lain di `kit/` byte-identik de
 - **Waktu render CPU.** Original: ~6-10 dtk/frame untuk preview dan 8-25 dtk/frame full-res di GPU RTX. 2 vCPU jauh lebih lambat; faktornya belum diukur di sini. Satu short ~1.400 frame, jadi final full-res di sandbox ini **bisa jadi tidak praktis**. Akan diukur setelah bpy terpasang.
 - **RAM** untuk set besar (kit: rumput ribuan instance, sapi 60 ekor) dalam 7,8 GB belum diuji.
 - **Eevee** tanpa GPU kemungkinan tidak jalan.
+
+## Sesi 2 (22 Des 2026): verifikasi checkpoint dan probe runtime
+
+- `python runtime/detect.py`: level **D**, profil **C**; `bpy` dan Blender tidak ada (`tests/results/detect_session2.json`). Belum ada render.
+- Integritas: `kit/` = 484 file byte-identik dengan original, 18 diubah (cocok dengan `PORT_CHANGES.diff`), 0 baru. Selain 18 file itu, semua file original punya salinan identik di working project.
+- Matriks: 62 baris (11 / 7 / 0 / 5 / 39), sesuai ringkasan. Tidak ada status yang diubah.
+- PyPI: `bpy==5.3.1` cp313 manylinux_2_28 x86_64, 427,6 MB, sha256 `840909a6f9295f38a9316372300cf2c98aa27831e1a75bf9e94d41c786c01177`; dependensi cattrs, cython, numpy>=2.2 (terpasang 2.5.3), requests, zstandard.
+- Library sistem yang diperiksa (X11, Xi, Xxf86vm, Xfixes, Xrender, Xext, SM, ICE, xkbcommon, GL, EGL) tersedia. Ini belum membuktikan `bpy` bisa diimpor.
+- `PORTING_REPORT.md` / `FEATURE_PARITY_MATRIX.md` terpisah tidak diunggah di sesi ini; yang dipakai salinan di dalam ZIP.
+- Belum dijalankan ulang: `tests/test_noblender.py` (source tidak berubah).
