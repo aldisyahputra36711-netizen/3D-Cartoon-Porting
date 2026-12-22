@@ -1,0 +1,9 @@
+clip: 48 f, 24 fps, 356x633 (33%), 12 spp, EaseCam hold 1-8 / push 8-36 / hold 36-48, render_queue chunk 16, 6.4-7.3 s/frame
+resume (flat-ground run): 1-16 first, then 1-48; f0001 not re-rendered
+mp4: h264 356x634 24/1, 48 frames, 2.0 s (needs pad to even size)
+freezedetect n=0.001 d=0.2: 0 events
+motion_check (textured ground): PASS 0/0; speed max 0.155 fw/s; zoom hold 0.000, push max 0.126 mean 0.066
+motion_check (flat ground): reports camera locked f1-48 although camera moved -> blind without background texture
+shimmer flat-area p99: full textured clip 15.69 FAIL; hold f1-8 3.92 PASS; push f12-32 27.45 FAIL; hold f38-48 3.92 PASS
+  control, one still frame digitally zoomed (no noise at all): 19.61 FAIL -> false positive under camera motion
+EaseTurn (turn_check.py): 139.978 deg total, first/last step 0.0, peak 5.462 deg/f, asymmetry 0.0

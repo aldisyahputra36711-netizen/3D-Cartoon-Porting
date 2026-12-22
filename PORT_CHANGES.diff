@@ -1,0 +1,287 @@
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/render/watchdog.py" kit/rick-match/render/watchdog.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/render/watchdog.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/render/watchdog.py	2026-12-22 16:02:53.439220339 +0700
+@@ -9,15 +9,23 @@
+ Before starting it refuses to run if a blender.exe is already running (one GPU render at a time; a leftover from a
+ crashed run would otherwise eat the GPU) unless --kill-stale is given, which kills it first.
+ Exit code: the command's own, or 124 on a stall / timeout."""
+-import argparse, os, subprocess, sys, time
++import argparse, os, signal, subprocess, sys, time
+ 
+ 
+ def blender_pids():
++    if os.name != "nt":
++        r = subprocess.run(["pgrep", "-x", "blender"], capture_output=True, text=True)
++        return [int(x) for x in r.stdout.split()]
+     out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq blender.exe", "/FO", "CSV", "/NH"], capture_output=True, text=True).stdout
+     return [int(l.split('","')[1]) for l in out.splitlines() if l.startswith('"blender.exe"')]
+ 
+ 
+ def kill_tree(pid):
++    if os.name != "nt":
++        try: os.killpg(pid, signal.SIGKILL)          # the child leads its own group (start_new_session)
++        except ProcessLookupError: pass
++        except PermissionError: os.kill(pid, signal.SIGKILL)
++        return
+     subprocess.run(["taskkill", "/T", "/F", "/PID", str(pid)], capture_output=True)
+ 
+ 
+@@ -46,7 +54,7 @@
+     os.makedirs(a.watch, exist_ok=True)
+     t0 = time.time(); last_t, last_n = newest(a.watch); last_change = t0
+     say(f"start (stall {a.stall:.0f}s, max {a.max:.0f}s): {' '.join(cmd)}")
+-    pr = subprocess.Popen(cmd)
++    pr = subprocess.Popen(cmd, start_new_session=(os.name != "nt"))
+     while True:
+         try: rc = pr.wait(timeout=15); say(f"done rc={rc} in {time.time() - t0:.0f}s"); sys.exit(rc)
+         except subprocess.TimeoutExpired: pass
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/assemble_r5.py" kit/rick-match/stories/01-salted-cows/assemble_r5.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/assemble_r5.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/assemble_r5.py	2026-12-22 16:02:53.435353422 +0700
+@@ -70,7 +70,7 @@
+                             ("r5_wallst", 228, ["M", "N"], "68.04 Wall Street")):
+     fs, src, ph = r5_or(prefix, n, old); slots.append(("%s (%s)" % (lab, src), fs, ph))
+ 
+-FONT = "C\\:/Windows/Fonts/arialbd.ttf"
++FONT = (__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/arialbd.ttf").replace(":", "\\:")
+ parts = []; t = 0.0; rep = []
+ for i, (lab, fs, ph) in enumerate(slots):
+     if not fs: rep.append("%-40s MISSING" % lab); continue
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/r5_xray_diag.py" kit/rick-match/stories/01-salted-cows/r5_xray_diag.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/r5_xray_diag.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/r5_xray_diag.py	2026-12-22 16:02:53.431327884 +0700
+@@ -21,7 +21,7 @@
+ 
+ 
+ def font(sz):
+-    for p in ("C:/Windows/Fonts/ariblk.ttf", "C:/Windows/Fonts/arialbd.ttf"):
++    for p in ((__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/ariblk.ttf"), (__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/arialbd.ttf")):
+         if os.path.exists(p): return ImageFont.truetype(p, sz)
+     return ImageFont.load_default()
+ 
+@@ -200,7 +200,7 @@
+         img.alpha_composite(L)
+     img.save(os.path.join(OUT, "d_%04d.png" % f))
+ # the caption plates under the screen (text >= 5 % of the frame height once placed)
+-PF = ImageFont.truetype("C:/Windows/Fonts/ariblk.ttf", 112) if os.path.exists("C:/Windows/Fonts/ariblk.ttf") else font(112)
++PF = ImageFont.truetype((__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/ariblk.ttf"), 112) if os.path.exists((__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/ariblk.ttf")) else font(112)
+ for nm, txt, col in (("salt", "SALT", (20, 40, 90)), ("water", "WATER", (20, 110, 230)), ("80", "80 LBS", (215, 30, 30))):
+     P = Image.new("RGBA", (640, 170), (0, 0, 0, 0)); dp = ImageDraw.Draw(P)
+     dp.rounded_rectangle([6, 6, 633, 163], radius=34, fill=(40, 28, 14, 255))
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/r5lib_flood.py" kit/rick-match/stories/01-salted-cows/r5lib_flood.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/r5lib_flood.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/r5lib_flood.py	2026-12-22 16:02:53.437849272 +0700
+@@ -389,9 +389,9 @@
+ 
+ # ================================================================ r6: faces with the scream-O mouth (r5lib_flood_faces.py)
+ FACE_V = "rk4_r6flood"   # own cache version: these faces are painted by r5lib_flood_faces.py (scream = dark O, no teeth)
+-def paint_faces_r6(toons, frames, python="python"):
++def paint_faces_r6(toons, frames, python=None):
+     """toonrig.paint_faces, but painted by r5lib_flood_faces.py (rig/toonparts.py + the scream-O mouth)"""
+-    import json, hashlib, subprocess, toonrig as TR
++    import json, hashlib, subprocess, sys, toonrig as TR
+     jobs = []; out = {}
+     for t in toons:
+         for f in frames:
+@@ -400,7 +400,7 @@
+             key = hashlib.md5(json.dumps(q, sort_keys=True).encode()).hexdigest()[:14]
+             jobs.append(dict(role=t.role, key=key, fp=q, R=t.R)); out[(t.name, f)] = os.path.join(TR.HERE, "faces", t.role, key + ".png")
+     jp = os.path.join(TR.HERE, "faces", "_jobs_r6fl_%d.json" % os.getpid()); json.dump(jobs, open(jp, "w"))
+-    subprocess.run([python, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "r5lib_flood_faces.py"), "faces", jp, "-j", "10"], check=True)
++    subprocess.run([python or sys.executable or "python", "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "r5lib_flood_faces.py"), "faces", jp, "-j", str(min(10, os.cpu_count() or 1))], check=True)
+     return out
+ 
+ 
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/r5lib_xray.py" kit/rick-match/stories/01-salted-cows/r5lib_xray.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/r5lib_xray.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/r5lib_xray.py	2026-12-22 16:02:53.429753573 +0700
+@@ -15,7 +15,7 @@
+     from PIL import Image, ImageDraw, ImageFont, ImageFilter
+     import numpy as np
+     os.makedirs(TEXD, exist_ok=True)
+-    F = "C:/Windows/Fonts/"
++    F = (__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/")
+     def font(n, s): return ImageFont.truetype(F + n, s)
+     INK = (27, 22, 34, 255)
+ 
+@@ -215,7 +215,7 @@
+     (price_00..10.png: big red numbers with a thick ink outline, so they read at phone size when they get HUGE)"""
+     from PIL import Image, ImageDraw, ImageFont
+     os.makedirs(TEXD, exist_ok=True)
+-    INK = (27, 22, 34, 255); F = "C:/Windows/Fonts/"
++    INK = (27, 22, 34, 255); F = (__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/")
+     W, H = 600, 900
+     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+     poly = [(150, 14), (450, 14), (586, 150), (586, 886), (14, 886), (14, 150)]
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/rig/toonrig.py" kit/rick-match/stories/01-salted-cows/rig/toonrig.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/rig/toonrig.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/rig/toonrig.py	2026-12-22 16:02:53.436132775 +0700
+@@ -484,7 +484,7 @@
+         o.data.bevel_depth = (r if r is not None else LW * 0.5) * self.u
+ 
+ 
+-def paint_faces(toons, frames, python="python"):
++def paint_faces(toons, frames, python=None):
+     """collect every frame's face for every toon, paint the new ones (parallel, outside Blender), return {(name, f): png}"""
+     sys.path.insert(0, HERE); import importlib
+     jobs = []; out = {}
+@@ -496,7 +496,7 @@
+             key = hashlib.md5(json.dumps(q, sort_keys=True).encode()).hexdigest()[:14]
+             jobs.append(dict(role=t.role, key=key, fp=q, R=t.R)); out[(t.name, f)] = os.path.join(HERE, "faces", t.role, key + ".png")
+     jp = os.path.join(HERE, "faces", "_jobs_%d.json" % os.getpid()); os.makedirs(os.path.dirname(jp), exist_ok=True); json.dump(jobs, open(jp, "w"))
+-    subprocess.run([python, "-I", os.path.join(HERE, "toonparts.py"), "faces", jp, "-j", "10"], check=True)
++    subprocess.run([python or sys.executable or "python", "-I", os.path.join(HERE, "toonparts.py"), "faces", jp, "-j", str(min(10, os.cpu_count() or 1))], check=True)
+     return out
+ 
+ 
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/s2_paint.py" kit/rick-match/stories/01-salted-cows/s2_paint.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/s2_paint.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/s2_paint.py	2026-12-22 16:02:53.431000460 +0700
+@@ -16,7 +16,7 @@
+ def tval(f): return np.maximum(1.0 / 65535, (np.asarray(f, np.float64) - F0) / (F1 - F0))
+ def px(u, v): return (u * S, (BH - v) * S)
+ rng = random.Random(7); nrng = np.random.default_rng(7)
+-FONT = "C:/Windows/Fonts/SHOWG.TTF"
++FONT = (__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/SHOWG.TTF")
+ 
+ # ---------------------------------------------------------------- planks, white-washed
+ def board_base():
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/sets.py" kit/rick-match/stories/01-salted-cows/sets.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/sets.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/sets.py	2026-12-22 16:02:53.432929153 +0700
+@@ -895,7 +895,7 @@
+ 
+ def text_mesh(txt, size, loc, rot, col="#1a1410", extrude=0.004, font="ROCKEB.TTF", emit=0.0):
+     cu = bpy.data.curves.new("t", "FONT"); cu.body = txt; cu.size = size; cu.extrude = extrude; cu.align_x = "CENTER"; cu.align_y = "CENTER"
+-    try: cu.font = bpy.data.fonts.load("C:/Windows/Fonts/" + font, check_existing=True)
++    try: cu.font = bpy.data.fonts.load((__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/") + font, check_existing=True)
+     except Exception: pass
+     o = link(bpy.data.objects.new("txt", cu)); o.location = loc; o.rotation_euler = rot; o.data.materials.append(flat_mat("txt_" + col, col, 0.5, emit)); return o
+ 
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/tex_paint.py" kit/rick-match/stories/01-salted-cows/tex_paint.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/tex_paint.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/tex_paint.py	2026-12-22 16:02:53.433832762 +0700
+@@ -6,7 +6,7 @@
+ import numpy as np
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "tex"); os.makedirs(OUT, exist_ok=True)
+-F = "C:/Windows/Fonts/"
++F = (__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/")
+ def font(n, s): return ImageFont.truetype(F + n, s)
+ 
+ 
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/tex_paint_r2.py" kit/rick-match/stories/01-salted-cows/tex_paint_r2.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/tex_paint_r2.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/tex_paint_r2.py	2026-12-22 16:02:53.431475673 +0700
+@@ -5,7 +5,7 @@
+ import numpy as np
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "tex"); os.makedirs(OUT, exist_ok=True)
+-F = "C:/Windows/Fonts/"
++F = (__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/")
+ def font(n, s): return ImageFont.truetype(F + n, s)
+ 
+ 
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/tex_paint_r3.py" kit/rick-match/stories/01-salted-cows/tex_paint_r3.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/tex_paint_r3.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/tex_paint_r3.py	2026-12-22 16:02:53.433509337 +0700
+@@ -6,7 +6,7 @@
+ import numpy as np
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "tex"); os.makedirs(OUT, exist_ok=True)
+-F = "C:/Windows/Fonts/"
++F = (__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/")
+ def font(n, s):
+     for nm in (n, "consola.ttf", "arial.ttf"):
+         try: return ImageFont.truetype(F + nm, s)
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/tex_paint_r5_wallst.py" kit/rick-match/stories/01-salted-cows/tex_paint_r5_wallst.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/tex_paint_r5_wallst.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/tex_paint_r5_wallst.py	2026-12-22 16:02:53.430649342 +0700
+@@ -4,7 +4,7 @@
+ from PIL import Image, ImageDraw, ImageFont, ImageFilter
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "tex", "r5_wallst"); os.makedirs(OUT, exist_ok=True)
+-F = "C:/Windows/Fonts/"
++F = (__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/")
+ def font(n, s):
+     for nm in (n, "consolab.ttf", "arial.ttf"):
+         try: return ImageFont.truetype(F + nm, s)
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/xray_anatomy_anim.py" kit/rick-match/stories/01-salted-cows/xray_anatomy_anim.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/xray_anatomy_anim.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/xray_anatomy_anim.py	2026-12-22 16:02:53.429028916 +0700
+@@ -229,7 +229,7 @@
+ SKL = Image.alpha_composite(glow(sk, 2.2, 1.3), sk)
+ # labels: small screen type with leader lines
+ lab = layer(); dl = ImageDraw.Draw(lab)
+-try: FONT = ImageFont.truetype("C:/Windows/Fonts/consolab.ttf", int(8.5 * S))
++try: FONT = ImageFont.truetype((__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/consolab.ttf"), int(8.5 * S))
+ except Exception: FONT = ImageFont.load_default()
+ for txt, (tx, ty), (px, py) in [("RUMEN", (248, 44), (288, 112)), ("RETICULUM", (176, 214), (206, 170)),
+                                 ("OMASUM", (232, 232), (240, 176)), ("ABOMASUM", (240, 248), (262, 192)),
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/xray_anatomy_demo.py" kit/rick-match/stories/01-salted-cows/xray_anatomy_demo.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/stories/01-salted-cows/xray_anatomy_demo.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/stories/01-salted-cows/xray_anatomy_demo.py	2026-12-22 16:02:53.428860648 +0700
+@@ -248,7 +248,7 @@
+ img = Image.alpha_composite(img, glow(sk, 2.2, 1.3)); img = Image.alpha_composite(img, sk)
+ # labels: small screen type with leader lines
+ lab = layer(); dl = ImageDraw.Draw(lab)
+-try: FONT = ImageFont.truetype("C:/Windows/Fonts/consolab.ttf", int(8.5 * S))
++try: FONT = ImageFont.truetype((__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/consolab.ttf"), int(8.5 * S))
+ except Exception: FONT = ImageFont.load_default()
+ for txt, (tx, ty), (px, py) in [("RUMEN", (248, 44), (288, 112)), ("RETICULUM", (176, 214), (206, 170)),
+                                 ("OMASUM", (232, 232), (240, 176)), ("ABOMASUM", (240, 248), (262, 192)),
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/world/w10_s09/check_clip.py" kit/rick-match/world/w10_s09/check_clip.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/world/w10_s09/check_clip.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/world/w10_s09/check_clip.py	2026-12-22 16:02:53.438317432 +0700
+@@ -4,7 +4,7 @@
+ import numpy as np
+ from PIL import Image
+ D = sys.argv[1]
+-fs = sorted(glob.glob(os.path.join(D, "f_*.png")))
++fs = sorted(glob.glob(os.path.join(D, "f[_0-9]*.png")))
+ if not fs: sys.exit("no frames")
+ def lum(p):
+     a = np.asarray(Image.open(p).convert("RGB"), dtype=np.float32) / 255.0
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/world/w10_s09/shimmer.py" kit/rick-match/world/w10_s09/shimmer.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/rick-match/world/w10_s09/shimmer.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/rick-match/world/w10_s09/shimmer.py	2026-12-22 16:02:53.438197444 +0700
+@@ -9,7 +9,7 @@
+ BG_LIMIT = float(os.environ.get("SHIMMER_BG_LIMIT", "5.0"))   # the GATE: flat-area p99 (x1000; one 8-bit level = 3.92)
+ fails = 0
+ for D in sys.argv[1:]:
+-    fs = sorted(glob.glob(os.path.join(D, "f_*.png")))
++    fs = sorted(glob.glob(os.path.join(D, "f[_0-9]*.png")))
+     L = [np.asarray(Image.open(p).convert("L").resize((270, 480)), np.float32) / 255 for p in fs]
+     hp = np.stack([np.abs(L[i] - (L[i - 1] + L[i + 1]) / 2) for i in range(1, len(L) - 1)]).mean(0) * 1000
+     g = hp[: 480 // 8 * 8, : 270 // 9 * 9].reshape(8, 60, 9, 30).mean((1, 3))
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/ricks-clips-study/tools/measure_shorts.py" kit/ricks-clips-study/tools/measure_shorts.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/ricks-clips-study/tools/measure_shorts.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/ricks-clips-study/tools/measure_shorts.py	2026-12-22 16:02:53.427384757 +0700
+@@ -27,7 +27,7 @@
+ for d in ("txt", "sheets", "json"):
+     os.makedirs(os.path.join(out_dir, d), exist_ok=True)
+ try:
+-    font = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 16)
++    font = ImageFont.truetype((__import__("os").environ.get("CARTOON_FONTS", "C:/Windows/Fonts") + "/arialbd.ttf"), 16)
+ except Exception:
+     font = ImageFont.load_default()
+ 
+diff -ru -x __pycache__ "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/set_root.py" kit/set_root.py
+--- "/home/claude/original/Cartoon Shorts Kit (free)/rick-style-short/kit/set_root.py"	2026-12-07 12:00:00.000000000 +0700
++++ kit/set_root.py	2026-12-22 16:02:53.438562489 +0700
+@@ -1,11 +1,13 @@
+ """Run once from your project folder if it is not C:\\cartoon-kit:  python set_root.py
+ Points the kit's scripts at this folder."""
+-import pathlib
++import os, re, pathlib
+ here = pathlib.Path(__file__).resolve().parent
+ n = 0
+ for p in here.rglob("*.py"):
+     if p == pathlib.Path(__file__).resolve(): continue
+     s = p.read_bytes().decode("utf8")
+-    t = s.replace("C:\\" + "cartoon-kit", str(here)).replace("C:/" + "cartoon-kit", here.as_posix())
++    if os.sep == "/": s0 = re.sub(r"C:\\" + r"cartoon-kit((?:\\[\w.-]+)*)", lambda m: str(here) + m[1].replace("\\", "/"), s)
++    else: s0 = s
++    t = s0.replace("C:\\" + "cartoon-kit", str(here)).replace("C:/" + "cartoon-kit", here.as_posix())
+     if t != s: p.write_bytes(t.encode("utf8")); n += 1
+ print("pointed", n, "files at", here)

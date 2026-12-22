@@ -1,0 +1,4 @@
+A left 12.79
+A right -6.78
+B left 11.49
+B right -6.76

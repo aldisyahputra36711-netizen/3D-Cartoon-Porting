@@ -1,0 +1,53 @@
+clipA   dbg/r6p_clipA_v12           350 frames at   0.00s
+pen     dbg/r6p_pen_v6fard           86 frames at  14.58s
+bird    dbg/r6p_s3_v4e              132 frames at  18.17s
+gate    clips/s13_r3e_v7             61 frames at  23.67s
+river   dbg/r6p_river_v12           233 frames at  26.21s
+scale   dbg/r5_scale_v3             261 frames at  35.92s
+xray    dbg/r6p_xray_v9             330 frames at  46.79s
+flood   dbg/r6p_flood_v15           180 frames at  60.54s
+wallst  dbg/r5_wallst_v2            228 frames at  68.04s
+video 77.54s 1861 frames, freezes 0 [], mix -12.0 LUFS
+foley 0.00s 26773_powder_bath_salt_wav_by_walter_odi 4.6s -40 LUFS (cows licking the salt pile (grainy crunch))
+foley 0.80s 177253_cow_moos_by_josephsardin.mp3 2.4s -36 LUFS (a cow moos at the salt)
+foley 2.30s 78469_slurping_sound_wav_6066_wav_by_mko 1.3s -38 LUFS (tongue on the salt)
+foley 6.40s 163727_cow_mooing_in_south_of_france_lim 2.2s -40 LUFS (distant moo behind the cowhands)
+foley 8.20s 78469_slurping_sound_wav_6066_wav_by_mko 0.9s -38 LUFS (the cows lick his hand)
+foley 11.50s 352870_footsteps_dirt_gravel_by_potatoki 1.8s -40 LUFS (the cow walks up to the dozing cowhand)
+foley 12.40s 545476_heavy_bag_drop_by_ienba.mp3 1.1s -34 LUFS (he is knocked over (thud))
+foley 13.10s 78469_slurping_sound_wav_6066_wav_by_mko 1.4s -36 LUFS (it licks his face)
+foley 14.58s 353799_footsteps_6_dirt_shoe_wav_by_mont 3.6s -39 LUFS (the buyer's footsteps on the dirt street)
+foley 15.05s 138291_cane_hit_on_gravel_2_wav_by_tdude 0.3s -36 LUFS (cane tap)
+foley 16.05s 138296_cane_hitting_pavement_2_wav_by_td 0.3s -36 LUFS (cane tap)
+foley 17.05s 138291_cane_hit_on_gravel_2_wav_by_tdude 0.3s -36 LUFS (cane tap)
+foley 18.17s 352870_footsteps_dirt_gravel_by_potatoki 5.5s -40 LUFS (the herd's hooves on the road)
+foley 19.20s 163727_cow_mooing_in_south_of_france_lim 2.0s -40 LUFS (a tired moo)
+foley 22.72s 138296_cane_hitting_pavement_2_wav_by_td 0.3s -33 LUFS (the hat swat)
+foley 24.85s 352513_destruction_wooden_a_wav_by_inspe 2.0s -31 LUFS (the gate is kicked and breaks)
+foley 25.15s 95078_the_crash_wav_by_sandyrb.mp3 1.4s -35 LUFS (the gate falls on the ground)
+foley 25.00s 274898_maxheadroom_s_galloping_horse_39_ 1.5s -38 LUFS (hooves running out)
+foley 26.40s 177253_cow_moos_by_josephsardin.mp3 2.0s -38 LUFS (moo at the river)
+foley 28.85s 389501_13_ducks_near_jumping_into_water_ 2.6s -34 LUFS (the cows hit the water)
+foley 29.00s 320330_jump_into_water_splash_sound_wav_ 1.5s -34 LUFS (big splash)
+foley 30.30s 344593_slurpping_straw_wav_by_kmyers1316 2.2s -36 LUFS (slurping through the straw)
+foley 31.60s 17783_elements_water_02_phasin_bubbles_w 4.0s -40 LUFS (the water level bubbling down)
+foley 33.20s 344593_slurpping_straw_wav_by_kmyers1316 1.8s -38 LUFS (more slurping)
+foley 36.80s 545494_tin_metal_can_by_ienba.mp3 1.0s -36 LUFS (hooves on the metal scale)
+foley 41.62s 46754_20_0_destruction_wav_by_dangerbabe 1.8s -32 LUFS (the scale breaks)
+foley 41.85s 545476_heavy_bag_drop_by_ienba.mp3 1.1s -34 LUFS (the cow lands on the floor)
+foley 46.79s 352870_footsteps_dirt_gravel_by_potatoki 4.0s -40 LUFS (hooves on the road)
+foley 50.90s 26773_powder_bath_salt_wav_by_walter_odi 1.6s -38 LUFS (salt going down)
+foley 52.30s 78469_slurping_sound_wav_6066_wav_by_mko 1.4s -37 LUFS (gulping the water)
+foley 52.60s 17783_elements_water_02_phasin_bubbles_w 2.4s -40 LUFS (the stomach filling)
+foley 56.50s 163727_cow_mooing_in_south_of_france_lim 2.0s -38 LUFS (a full, heavy moo)
+foley 60.54s 353799_footsteps_6_dirt_shoe_wav_by_mont 1.3s -39 LUFS (the buyer's footsteps)
+foley 60.90s 138291_cane_hit_on_gravel_2_wav_by_tdude 0.3s -36 LUFS (cane tap)
+foley 61.50s 138296_cane_hitting_pavement_2_wav_by_td 0.3s -36 LUFS (cane tap)
+foley 61.80s 352870_footsteps_dirt_gravel_by_potatoki 3.0s -40 LUFS (the herd shuffling)
+foley 64.20s 177253_cow_moos_by_josephsardin.mp3 1.8s -36 LUFS (tails up)
+foley 65.20s 322453_valve_turning_water_rushing_2_wav 1.2s -34 LUFS (every cow lets go (water rushing))
+foley 66.27s 442773_big_water_splash_by_qubodup.mp3 1.6s -30 LUFS (the wave crashes on him)
+foley 66.60s 416967_running_ice_a_wav_by_inspectorj.m 1.4s -38 LUFS (water running)
+foley 68.10s 416967_running_ice_a_wav_by_inspectorj.m 3.0s -40 LUFS (water running off the chart)
+foley 76.35s 41348_glass_shatter_wav_by_datasoundsamp 1.0s -34 LUFS (the burst)
+foley 76.45s 442773_big_water_splash_by_qubodup.mp3 1.0s -36 LUFS (the water bursts out)

@@ -1,0 +1,8 @@
+[
+ {
+  "test": "motion_check verdicts",
+  "status": "PASS",
+  "info": "{'smooth': 'PASS', 'hard_stop': 'FIX', 'frozen': 'FIX'} with both cv2 and numpy estimators",
+  "seconds": 11.9
+ }
+]

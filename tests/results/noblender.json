@@ -1,0 +1,92 @@
+[
+ {
+  "test": "compile all python",
+  "status": "PASS",
+  "info": "149 files",
+  "seconds": 1.1
+ },
+ {
+  "test": "set_root on Linux",
+  "status": "PASS",
+  "info": "pointed 18 files",
+  "seconds": 0.1
+ },
+ {
+  "test": "font stand-ins",
+  "status": "PASS",
+  "info": "13 names mapped",
+  "seconds": 0.3
+ },
+ {
+  "test": "sign/texture painters",
+  "status": "PASS",
+  "info": "8 scripts, 83 png",
+  "seconds": 10.3
+ },
+ {
+  "test": "rig parts repaint vs shipped",
+  "status": "PASS",
+  "info": "300 png, 300 identical, worst mean diff 0.000/255",
+  "seconds": 228.9
+ },
+ {
+  "test": "lip sync + face painting",
+  "status": "PASS",
+  "info": "43 lip-sync lines, 4 faces painted",
+  "seconds": 5.4
+ },
+ {
+  "test": "motion_check verdicts",
+  "status": "PASS",
+  "info": "{'smooth': 'PASS', 'hard_stop': 'FIX', 'frozen': 'FIX'} with both cv2 and numpy estimators",
+  "seconds": 10.6
+ },
+ {
+  "test": "shimmer + check_clip",
+  "status": "PASS",
+  "info": "steady=PASS, noisy=FAIL, f%04d names found",
+  "seconds": 1.6
+ },
+ {
+  "test": "camera gate.py",
+  "status": "PASS",
+  "info": "in-range=PASS, out-of-range=FAIL",
+  "seconds": 0.3
+ },
+ {
+  "test": "camera_measure.py + cuts.py",
+  "status": "PASS",
+  "info": "known pan 0.100 fw/s measured as 0.100",
+  "seconds": 1.4
+ },
+ {
+  "test": "render_queue resume + lock",
+  "status": "PASS",
+  "info": "10/10, re-rendered only the missing frame, held lock refused (fake renderer)",
+  "seconds": 0.3
+ },
+ {
+  "test": "watchdog on Linux",
+  "status": "PASS",
+  "info": "rc 0 passthrough; stalled child killed (124)",
+  "seconds": 15.1
+ },
+ {
+  "test": "asset_import layout + guards",
+  "status": "PASS",
+  "info": "flat map names; overwrite, path escape and NC licence refused (dummy files)",
+  "seconds": 0.2
+ },
+ {
+  "test": "loudness + freezedetect (ffmpeg)",
+  "status": "PASS",
+  "info": "tone normalised to -14.0 LUFS; frozen clip detected",
+  "seconds": 0.4
+ },
+ {
+  "test": "assemble_r6.py end to end",
+  "status": "PASS",
+  "info": "video 77.54s 1861 frames, freezes 0 [], mix -12.0 LUFS | 1080x1920 h264 (FIXTURE frames and tones)",
+  "seconds": 69.4
+ }
+]

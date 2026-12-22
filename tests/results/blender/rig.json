@@ -1,0 +1,18 @@
+{
+ "pct": 50,
+ "samples": 32,
+ "face_paint_sec": 7.4,
+ "sec_per_frame": {
+  "1": 28.99,
+  "12": 30.6,
+  "24": 31.74,
+  "48": 30.74
+ },
+ "ik_hand_to_target_px": 21.06,
+ "card_vs_camera_angle_deg": 0.0,
+ "card_shadow_pixels": 15233,
+ "card_light_right_minus_left": {
+  "key_right": 0.0068,
+  "key_left": 0.0053
+ }
+}

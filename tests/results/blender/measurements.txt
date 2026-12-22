@@ -1,0 +1,9 @@
+bpy 5.3.1, Cycles CPU, 2 vCPU. Output of the scripts in tests/blender/.
+rig_ik_reach: grip on crate 2.082 head units from shoulder, max reach 1.680 -> hand stops short 21.06 px (by design)
+              reachable targets (0.98-1.14 units): hand error 1.01 / 1.09 / 1.18 px (540x960)
+feet, no plant, 48 f: max drift aL 0.0218 m (A hops 0.35 units), aR/bL/bR 0.0000 m
+rig_plant: planted foot drift 0.00 px while body moved 25.5 px
+blink min eo 0.00 (max 0.80); breathing squash range 0.0279; hat spring range 8.05 deg
+kit render settings, same frame twice: max diff 0.00000
+rig_timing (2 characters, plain ground, persistent data): 50% 32 spp 28.8 s; 50% 12 spp 14.3 s; 33% 12 spp 6.2 s
+note: card_light_right_minus_left in rig.json is an invalid metric (includes background/paint asymmetry); use light_check.txt
