@@ -19,7 +19,9 @@
 | `docs/PORTING_INSTRUCTIONS.md` | Spesifikasi awal dari user: rujukan syarat, bukan perintah untuk mulai ulang |
 | `docs/history/` | Checkpoint lama, sudah usang |
 
-Riwayat: tag `tahap1` sampai `tahap4` (sebelum repo dirapikan).
+Riwayat tahap ada sebagai commit (tag tidak terunggah): tahap1 `6d5680f`, tahap2 `9884d8e`, tahap3 `997a9dc`, tahap4 `9ca30e2`.
+
+Saat push dari sesi cloud, pakai URL dengan huruf persis: `https://github.com/aldisyahputra36711-netizen/3D-Cartoon-Porting.git` (versi huruf kecil gagal).
 
 ## Aturan kerja (dari user)
 - Original adalah sumber kebenaran fitur; `kit/` adalah proyek aktif. Jangan menimpanya dengan original.
