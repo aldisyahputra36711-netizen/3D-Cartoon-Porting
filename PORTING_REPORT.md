@@ -1,6 +1,6 @@
 # Laporan porting dan kompatibilitas
 
-## Status saat ini (22 Des 2026): TAHAP 1, belum bisa merender
+## Status Tahap 1 (historis, sebelum bpy dipasang; status terkini ada di bagian Sesi 2b)
 
 Profil operasi **C (SOURCE AND EXPORT)**, level Blender **D**: tidak ada executable Blender dan `bpy` belum dipasang. **Belum ada satu pun gambar 3D yang dirender.** Tes 2-7 dari instruksi porting belum dijalankan.
 
@@ -77,3 +77,13 @@ Diff lengkap: `PORT_CHANGES.diff` (18 file). Kode lain di `kit/` byte-identik de
 - Library sistem yang diperiksa (X11, Xi, Xxf86vm, Xfixes, Xrender, Xext, SM, ICE, xkbcommon, GL, EGL) tersedia. Ini belum membuktikan `bpy` bisa diimpor.
 - `PORTING_REPORT.md` / `FEATURE_PARITY_MATRIX.md` terpisah tidak diunggah di sesi ini; yang dipakai salinan di dalam ZIP.
 - Belum dijalankan ulang: `tests/test_noblender.py` (source tidak berubah).
+
+## Sesi 2b (22 Des 2026): render nyata pertama
+
+- `bpy==5.3.1` dipasang dengan persetujuan user (918 MB terpasang). Probe lulus: **level B, profil B (PYTHON/BPY)**. Tanpa GPU; Eevee tidak tersedia.
+- Smoke scene (cube, kamera, sun, material): PNG nyata, bayangan 20.352 px, dua render identik.
+- `toonrig.Toon`, `flatshade`, `toonparts`, `sets.render_settings` **tanpa perubahan source**; satu-satunya override: `cycles.device="CPU"`. Dua karakter, IK, key pose, bayangan proxy, cahaya kartu, foot plant, kedip/napas/spring diuji.
+- Tidak ada file di `kit/` yang berubah. Uji dijalankan pada salinan `kit/` karena cache wajah ditulis ke `rig/faces`.
+- Bukti: `tests/results/blender/`; skrip: `tests/blender/`.
+- Waktu (2 vCPU, set polos): 6,2 dtk/frame (33%, 12 spp), 14,3 (50%, 12), 28,8 (50%, 32). Untuk ~1.400 frame itu sekitar 2,4 / 5,6 / 11 jam; set asli akan lebih lambat.
+- Belum: video, motion_check/shimmer pada render nyata, EaseCam/EaseTurn, set, motion blur.

@@ -5,11 +5,11 @@ Verifikasi **produksi penuh: belum ada satu pun** (belum ada short yang dibuat).
 
 | Status | Jumlah |
 |---|---:|
-| FULLY PORTED | 11 |
-| ADAPTED | 7 |
+| FULLY PORTED | 14 |
+| ADAPTED | 9 |
 | PARTIALLY PORTED | 0 |
 | NOT PORTABLE | 5 |
-| NOT TESTED | 39 |
+| NOT TESTED | 34 |
 | Total | 62 |
 
 ## Fase 1 - Story
@@ -26,8 +26,8 @@ Verifikasi **produksi penuh: belum ada satu pun** (belum ada short yang dibuat).
 |---|---|---|---|---|---|---|
 | Waktu kata VO (words.py) | NOT TESTED | ada | faster-whisper, soundfile belum ada | belum | - | Paket belum dipasang; model butuh upload user |
 | Rencana beat/kamera (813 framing), angka frame | NOT TESTED | ada | ya | belum | - | references/camera.md utuh |
-| EaseCam (shotlib.py) | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
-| EaseTurn (camlib.py) | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
+| EaseCam (shotlib.py) | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
+| EaseTurn (camlib.py) | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
 | Gate kamera (camera_measure.py) | FULLY PORTED | ada | ya | ya | - | pan 0,100 fw/s diukur 0,100 (frame fixture) |
 | Gate kamera (gate.py) | FULLY PORTED | ada | ya | ya | - | lolos/gagal sesuai rentang (JSON fixture) |
 | Banding kamera (analyse.py) | NOT TESTED | ada | matplotlib ada | belum | - | Butuh data/*.json yang tidak disertakan |
@@ -35,14 +35,14 @@ Verifikasi **produksi penuh: belum ada satu pun** (belum ada short yang dibuat).
 ## Fase 3 - Sets
 | Fitur | Status | Source | Runtime | Eksekusi | Visual | Bukti / penghambat |
 |---|---|---|---|---|---|---|
-| Heightfield, cincin bukit, ground_mat, detail tanah | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
-| Sembilan builder set (sets.py, farm.py) | NOT TESTED | ada (patch font) | bpy + aset | belum | belum | bpy belum dipasang (menunggu persetujuan); tekstur Poly Haven harus di-upload |
-| Langit HDRI terpisah, siang/malam, night_tint | NOT TESTED | ada | bpy + HDRI | belum | belum | bpy belum dipasang (menunggu persetujuan); HDRI harus di-upload |
-| Satu bayangan dominan, fill, practical (one_shadow_check) | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
-| Atmosfer: haze, mist, asap, motes | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
-| Ink outline inverted-hull | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
-| Cache set (.blend) | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
-| Air/flood (r5lib_river, r5lib_flood) | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
+| Heightfield, cincin bukit, ground_mat, detail tanah | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
+| Sembilan builder set (sets.py, farm.py) | NOT TESTED | ada (patch font) | bpy + aset | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji; tekstur Poly Haven harus di-upload |
+| Langit HDRI terpisah, siang/malam, night_tint | NOT TESTED | ada | bpy + HDRI | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji; HDRI harus di-upload |
+| Satu bayangan dominan, fill, practical (one_shadow_check) | NOT TESTED | ada | bpy | belum | belum | one_shadow_check lolos dengan 1 sun; fill dan practical belum diuji |
+| Atmosfer: haze, mist, asap, motes | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
+| Ink outline inverted-hull | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
+| Cache set (.blend) | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
+| Air/flood (r5lib_river, r5lib_flood) | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
 | Tekstur papan/tanda lukis (tex_paint*, s2_paint*) | ADAPTED | ada (patch font) | ya | ya (83 png) | belum | Font pengganti: tampilan huruf berbeda dari asli |
 | Unduh Poly Haven otomatis (polyhaven.py, fetch_assets.py) | NOT PORTABLE | ada | diblokir | - | - | Proxy 403 ke api/dl.polyhaven; plan Free hanya bisa mengizinkan package manager |
 | Pengambilan aset manual (runtime/asset_import.py) | ADAPTED | baru | ya | ya (file dummy) | - | Belum diuji dengan unduhan Poly Haven asli |
@@ -55,25 +55,25 @@ Verifikasi **produksi penuh: belum ada satu pun** (belum ada short yang dibuat).
 | Lukis wajah per frame, cache md5, multiprocessing | FULLY PORTED | ada | ya | ya | ya | faces_painted_on_linux.png |
 | Kartu statis (cards.py, shots.py) | NOT TESTED | ada | ya | belum | belum | Belum dijalankan |
 | Lip sync (rig/lipsync.py) | FULLY PORTED | ada | ya | ya (audio fixture) | - | 43 baris; belum dicocokkan ke VO manusia |
-| Toonrig: IK 2 tulang, limb Bezier, foot planting, napas/kedip/sway, spring | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
-| Kartu sejajar kamera, kena cahaya (flatshade), bayangan nyata | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
-| render_mblur | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
-| Sapi 3D Quaternius (toon_cow.py, gait, lidah) | NOT TESTED | ada | bpy + GLB | belum | belum | bpy belum dipasang (menunggu persetujuan); quaternius_cow.glb harus di-upload |
-| Kuda, ayam, vulture | NOT TESTED | ada | bpy + aset | belum | belum | bpy belum dipasang (menunggu persetujuan); GLB/blend tidak disertakan |
-| Crowd anti-tembus (r4crowd.py) | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
-| Efek X-ray (r5lib_xray, xray_anatomy_anim) | NOT TESTED | ada (patch font) | bpy/cv2 | belum | belum | bpy belum dipasang (menunggu persetujuan) |
+| Toonrig: IK 2 tulang, limb Bezier, foot planting, napas/kedip/sway, spring | FULLY PORTED | ada | bpy CPU | ya | ya (still) | IK ~1 px dalam jangkauan, plant 0 px, kedip/napas/spring terukur; pose 4 frame diperiksa. Jalan/turn dan gerak sebagai video belum diuji |
+| Kartu sejajar kamera, kena cahaya (flatshade), bayangan nyata | FULLY PORTED | ada | bpy CPU | ya | ya | sudut 0; 15233 px bayangan dari proxy; pindah lampu membalik sisi terang (light_check.txt). Set sederhana |
+| render_mblur | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
+| Sapi 3D Quaternius (toon_cow.py, gait, lidah) | NOT TESTED | ada | bpy + GLB | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji; quaternius_cow.glb harus di-upload |
+| Kuda, ayam, vulture | NOT TESTED | ada | bpy + aset | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji; GLB/blend tidak disertakan |
+| Crowd anti-tembus (r4crowd.py) | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
+| Efek X-ray (r5lib_xray, xray_anatomy_anim) | NOT TESTED | ada (patch font) | bpy/cv2 | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
 
 ## Fase 5 - Sections
 | Fitur | Status | Source | Runtime | Eksekusi | Visual | Bukti / penghambat |
 |---|---|---|---|---|---|---|
-| Skrip per seksi + CLI (--out --samples --pct --frames --lock --nocache --simonly) | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan); contoh Salted Cows tidak bisa dirender (aset tidak disertakan) |
-| Runner pengganti 'blender -b -P' (run_blender.py) | NOT TESTED | baru | bpy | belum | - | bpy belum dipasang (menunggu persetujuan) |
-| Bake/render split (shot_bake.py, shot_render.py) | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
-| Render sebagian frame + resume (render_queue.py) | ADAPTED | baru | ya | ya (renderer palsu) | - | Belum dicoba dengan Blender |
-| Seed tetap, anti-flicker, Cycles settings | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
+| Skrip per seksi + CLI (--out --samples --pct --frames --lock --nocache --simonly) | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji; contoh Salted Cows tidak bisa dirender (aset tidak disertakan) |
+| Runner pengganti 'blender -b -P' (run_blender.py) | ADAPTED | baru | bpy CPU | ya | - | menjalankan skrip uji dengan bpy 5.3.1 |
+| Bake/render split (shot_bake.py, shot_render.py) | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
+| Render sebagian frame + resume (render_queue.py) | ADAPTED | baru | ya | ya (renderer palsu) | - | Belum dicoba dengan render Blender |
+| Seed tetap, anti-flicker, Cycles settings | FULLY PORTED | ada | bpy CPU | ya | - | render_settings asli: frame sama dua kali, beda 0. Flicker antar-frame pada video belum diuji |
 | Cycles GPU OptiX | NOT PORTABLE | ada | tidak ada GPU | - | - | Tidak ada /dev/nvidia*, /dev/dri |
-| Cycles CPU | NOT TESTED | - | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
-| Preview Eevee (--eevee, r4lib.use_eevee) | NOT TESTED | ada | diragukan | belum | belum | bpy belum dipasang (menunggu persetujuan); tidak ada GPU, kemungkinan gagal |
+| Cycles CPU | ADAPTED | - | bpy CPU | ya | ya | device GPU -> CPU setelah render_settings asli; 6-32 dtk/frame pada uji |
+| Preview Eevee (--eevee, r4lib.use_eevee) | NOT TESTED | ada | diragukan | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji; tidak ada GPU, kemungkinan gagal |
 | Gate motion_check.py | FULLY PORTED | ada | ya | ya | - | 3 kasus benar dengan OpenCV dan numpy (frame fixture) |
 | Gate flicker shimmer.py | ADAPTED | patch glob | ya | ya | - | steady lolos, noisy gagal (fixture) |
 | check_clip.py | ADAPTED | patch glob | ya | ya | - | menemukan f%04d (fixture) |
@@ -86,7 +86,7 @@ Verifikasi **produksi penuh: belum ada satu pun** (belum ada short yang dibuat).
 | Fitur | Status | Source | Runtime | Eksekusi | Visual | Bukti / penghambat |
 |---|---|---|---|---|---|---|
 | Perubahan terkecil, versi _vN, tidak menimpa | NOT TESTED | ada | ya | belum | - | Aturan di SKILL.md; render_queue & asset_import menolak menimpa (diuji) |
-| Inject chain, --extra, --cam, --frames/--base | NOT TESTED | ada | bpy | belum | belum | bpy belum dipasang (menunggu persetujuan) |
+| Inject chain, --extra, --cam, --frames/--base | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
 
 ## Fase 7 - Sound & assembly
 | Fitur | Status | Source | Runtime | Eksekusi | Visual | Bukti / penghambat |
@@ -101,7 +101,7 @@ Verifikasi **produksi penuh: belum ada satu pun** (belum ada short yang dibuat).
 ## Fase 8 - Final
 | Fitur | Status | Source | Runtime | Eksekusi | Visual | Bukti / penghambat |
 |---|---|---|---|---|---|---|
-| Render 1080x1920 penuh | NOT TESTED | ada | bpy CPU | belum | belum | bpy belum dipasang (menunggu persetujuan); waktu CPU belum diukur, bisa tidak praktis |
+| Render 1080x1920 penuh | NOT TESTED | ada | bpy CPU | belum | belum | Belum dirender; 50% 32 spp = 29-32 dtk/frame pada set sederhana, full-res kemungkinan tidak praktis |
 | Guard preview vs full (fullres_build.py) | NOT TESTED | ada | ya | belum | belum | Butuh render nyata |
 | fullres_compare.py / fullres_queue.sh | NOT PORTABLE | TIDAK ADA di ZIP | - | - | - | Tidak disertakan di original; tidak direka ulang |
 | Salinan HP 720x1280 | NOT TESTED | perintah di SKILL | ya | belum | - | Belum dijalankan |
