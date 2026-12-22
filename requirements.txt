@@ -1,0 +1,12 @@
+# Python 3.13 is required by bpy 5.3.1 (ffmpeg must also be on PATH)
+bpy==5.3.1
+numpy>=2.2
+pillow
+scipy
+opencv-python-headless
+requests
+# only for words.py (also needs a Whisper model)
+faster-whisper
+soundfile
+# only for study_camera/analyse.py
+matplotlib
