@@ -1,4 +1,4 @@
-# CHECKPOINT: sesi 2b, 22 Des 2026
+# CHECKPOINT: sesi 2c, 22 Des 2026
 
 ## Selesai
 - bpy 5.3.1 terpasang (disetujui), level B / profil B.
@@ -12,17 +12,19 @@
     python runtime/run_blender.py tests/blender/smoke_rig.py -- /tmp/render_kit/rick-match/stories/01-salted-cows /tmp/rig_out 50 32
 
 ## Berikutnya (urut)
-1. Klip 48 frame (33%, 12 spp, sekitar 5 menit render): MP4 dengan ffmpeg, lalu motion_check.py, freezedetect, shimmer.py pada render nyata (Tes 7 dan 8).
-2. Kamera move-land-hold dengan EaseCam (shotlib.py) dan EaseTurn (camlib.py) asli (Tes 6).
-3. Lingkungan kecil dari sets.py/farm.py; cek aset apa yang harus diunggah (Tes 5).
-4. render_queue.py dengan render Blender nyata (resume).
+1. Lingkungan kecil dari sets.py/farm.py asli; daftar aset (tekstur/HDRI/GLB) yang harus diunggah user (Tes 5).
+2. Shot bake/render split (shot_bake.py, shot_render.py).
+3. render_mblur pada beberapa frame (ukur biaya).
 
-## Pending persetujuan
+## Selesai di sesi 2c
+Klip 48 f (EaseCam, render_queue resume, MP4), motion_check, freezedetect, shimmer, check_clip, EaseTurn.
+
+## Pending
 Tidak ada. Unduhan atau render panjang berikutnya perlu disebut biayanya dulu.
 
 ## Penghambat
 Tanpa GPU; lambat di CPU. Aset Poly Haven/Freesound/GLB harus diunggah manual.
 
-## File berubah sejak stage2
+## File berubah sejak stage2 (stage4 menambah tests/blender/clip.py, turn_check.py, results/blender/clip)
 tests/blender/*, tests/results/blender/*, tests/results/detect_session2_probe.json,
 FEATURE_PARITY_MATRIX.md, PORTING_REPORT.md, CHECKPOINT.md

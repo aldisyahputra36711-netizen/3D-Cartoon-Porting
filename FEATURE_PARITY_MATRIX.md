@@ -5,11 +5,11 @@ Verifikasi **produksi penuh: belum ada satu pun** (belum ada short yang dibuat).
 
 | Status | Jumlah |
 |---|---:|
-| FULLY PORTED | 14 |
+| FULLY PORTED | 16 |
 | ADAPTED | 9 |
 | PARTIALLY PORTED | 0 |
 | NOT PORTABLE | 5 |
-| NOT TESTED | 34 |
+| NOT TESTED | 32 |
 | Total | 62 |
 
 ## Fase 1 - Story
@@ -26,8 +26,8 @@ Verifikasi **produksi penuh: belum ada satu pun** (belum ada short yang dibuat).
 |---|---|---|---|---|---|---|
 | Waktu kata VO (words.py) | NOT TESTED | ada | faster-whisper, soundfile belum ada | belum | - | Paket belum dipasang; model butuh upload user |
 | Rencana beat/kamera (813 framing), angka frame | NOT TESTED | ada | ya | belum | - | references/camera.md utuh |
-| EaseCam (shotlib.py) | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
-| EaseTurn (camlib.py) | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
+| EaseCam (shotlib.py) | FULLY PORTED | ada | bpy CPU | ya | ya | klip 48 f move-land-hold; zoom 0 saat hold, puncak 0,126 saat push |
+| EaseTurn (camlib.py) | FULLY PORTED | ada | bpy | ya (angka) | belum | pan 140 deg: langkah awal/akhir 0, simetris (turn_check.py); belum dirender |
 | Gate kamera (camera_measure.py) | FULLY PORTED | ada | ya | ya | - | pan 0,100 fw/s diukur 0,100 (frame fixture) |
 | Gate kamera (gate.py) | FULLY PORTED | ada | ya | ya | - | lolos/gagal sesuai rentang (JSON fixture) |
 | Banding kamera (analyse.py) | NOT TESTED | ada | matplotlib ada | belum | - | Butuh data/*.json yang tidak disertakan |
@@ -55,7 +55,7 @@ Verifikasi **produksi penuh: belum ada satu pun** (belum ada short yang dibuat).
 | Lukis wajah per frame, cache md5, multiprocessing | FULLY PORTED | ada | ya | ya | ya | faces_painted_on_linux.png |
 | Kartu statis (cards.py, shots.py) | NOT TESTED | ada | ya | belum | belum | Belum dijalankan |
 | Lip sync (rig/lipsync.py) | FULLY PORTED | ada | ya | ya (audio fixture) | - | 43 baris; belum dicocokkan ke VO manusia |
-| Toonrig: IK 2 tulang, limb Bezier, foot planting, napas/kedip/sway, spring | FULLY PORTED | ada | bpy CPU | ya | ya (still) | IK ~1 px dalam jangkauan, plant 0 px, kedip/napas/spring terukur; pose 4 frame diperiksa. Jalan/turn dan gerak sebagai video belum diuji |
+| Toonrig: IK 2 tulang, limb Bezier, foot planting, napas/kedip/sway, spring | FULLY PORTED | ada | bpy CPU | ya | ya (still) | IK ~1 px, plant 0 px, kedip/napas/spring terukur; klip 48 f. Jalan/turn belum diuji |
 | Kartu sejajar kamera, kena cahaya (flatshade), bayangan nyata | FULLY PORTED | ada | bpy CPU | ya | ya | sudut 0; 15233 px bayangan dari proxy; pindah lampu membalik sisi terang (light_check.txt). Set sederhana |
 | render_mblur | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
 | Sapi 3D Quaternius (toon_cow.py, gait, lidah) | NOT TESTED | ada | bpy + GLB | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji; quaternius_cow.glb harus di-upload |
@@ -69,15 +69,15 @@ Verifikasi **produksi penuh: belum ada satu pun** (belum ada short yang dibuat).
 | Skrip per seksi + CLI (--out --samples --pct --frames --lock --nocache --simonly) | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji; contoh Salted Cows tidak bisa dirender (aset tidak disertakan) |
 | Runner pengganti 'blender -b -P' (run_blender.py) | ADAPTED | baru | bpy CPU | ya | - | menjalankan skrip uji dengan bpy 5.3.1 |
 | Bake/render split (shot_bake.py, shot_render.py) | NOT TESTED | ada | bpy | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji |
-| Render sebagian frame + resume (render_queue.py) | ADAPTED | baru | ya | ya (renderer palsu) | - | Belum dicoba dengan render Blender |
+| Render sebagian frame + resume (render_queue.py) | ADAPTED | baru | bpy CPU | ya | ya | render Blender nyata 48 f, resume tanpa render ulang |
 | Seed tetap, anti-flicker, Cycles settings | FULLY PORTED | ada | bpy CPU | ya | - | render_settings asli: frame sama dua kali, beda 0. Flicker antar-frame pada video belum diuji |
 | Cycles GPU OptiX | NOT PORTABLE | ada | tidak ada GPU | - | - | Tidak ada /dev/nvidia*, /dev/dri |
 | Cycles CPU | ADAPTED | - | bpy CPU | ya | ya | device GPU -> CPU setelah render_settings asli; 6-32 dtk/frame pada uji |
 | Preview Eevee (--eevee, r4lib.use_eevee) | NOT TESTED | ada | diragukan | belum | belum | bpy 5.3.1 terpasang di sesi 2; fitur ini belum diuji; tidak ada GPU, kemungkinan gagal |
-| Gate motion_check.py | FULLY PORTED | ada | ya | ya | - | 3 kasus benar dengan OpenCV dan numpy (frame fixture) |
-| Gate flicker shimmer.py | ADAPTED | patch glob | ya | ya | - | steady lolos, noisy gagal (fixture) |
-| check_clip.py | ADAPTED | patch glob | ya | ya | - | menemukan f%04d (fixture) |
-| freezedetect | FULLY PORTED | ada | ya | ya | - | klip beku terdeteksi |
+| Gate motion_check.py | FULLY PORTED | ada | ya | ya | - | PASS pada render nyata bertekstur; buta terhadap kamera bila latar polos |
+| Gate flicker shimmer.py | ADAPTED | patch glob | ya | ya | - | render nyata: hold 3,92 PASS; positif palsu saat kamera bergerak di atas tekstur (terbukti dengan zoom digital) |
+| check_clip.py | ADAPTED | patch glob | ya | ya | - | jalan pada render nyata 48 f |
+| freezedetect | FULLY PORTED | ada | ya | ya | - | 0 event pada klip render nyata |
 | Watchdog render | ADAPTED | patch POSIX | ya | ya | - | proses macet dimatikan, rc 124 |
 | Keep-awake PowerShell | NOT PORTABLE | ada | bukan Windows | - | - | Diganti render_queue (tidak setara: tidak bisa render saat sesi berhenti) |
 | Persetujuan per seksi, lead-in 1 dtk | NOT TESTED | ada | ya | belum | - | Aturan di SKILL.md |

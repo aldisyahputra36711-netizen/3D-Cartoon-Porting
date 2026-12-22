@@ -87,3 +87,11 @@ Diff lengkap: `PORT_CHANGES.diff` (18 file). Kode lain di `kit/` byte-identik de
 - Bukti: `tests/results/blender/`; skrip: `tests/blender/`.
 - Waktu (2 vCPU, set polos): 6,2 dtk/frame (33%, 12 spp), 14,3 (50%, 12), 28,8 (50%, 32). Untuk ~1.400 frame itu sekitar 2,4 / 5,6 / 11 jam; set asli akan lebih lambat.
 - Belum: video, motion_check/shimmer pada render nyata, EaseCam/EaseTurn, set, motion blur.
+
+## Sesi 2c (22 Des 2026): video pendek, kamera, QA pada render nyata
+
+- Klip 48 frame dengan EaseCam asli lewat `render_queue.py` (resume teruji dengan Blender), MP4 H.264 nyata. Rincian: `tests/results/blender/clip/checks.txt`. Tes 6, 7, 8 (sebagian) dijalankan.
+- Skala 33% menghasilkan tinggi ganjil (633); libx264 menolak. Pakai `-vf "pad=ceil(iw/2)*2:ceil(ih/2)*2"` atau skala 50%.
+- `motion_check.py` tidak mendeteksi gerak kamera bila latar tanpa tekstur: PASS pada latar polos tidak bermakna.
+- `shimmer.py` memberi FAIL palsu saat kamera bergerak di atas tekstur halus; nilai hanya dipakai pada segmen hold. Kode dan ambang asli tidak diubah.
+- Source `kit/` tetap tidak berubah. Belum diuji: kontak/tabrakan, konsistensi bayangan antar-frame, audio pada klip ini.
