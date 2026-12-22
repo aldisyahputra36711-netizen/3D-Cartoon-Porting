@@ -11,7 +11,7 @@ Sections 1, 3 and 4 below are the original rules, unchanged. Only the first-run 
 
 This is the port for Claude in a cloud session (phone or browser as the screen). Files and installed packages may be gone in a new conversation: check, never assume.
 
-1. Unzip the project into a new working folder. Run `python runtime/detect.py`. State the profile to the user in plain words.
+1. Read `CLAUDE.md` and `CHECKPOINT.md` (from a ZIP, unzip into a new working folder first). Run `python runtime/detect.py`. State the profile to the user in plain words.
 2. If `bpy` is missing: state the install plan (`pip install bpy==5.3.1`, from PyPI, wheel 428 MB, needs Python 3.13, free) and wait for a yes. If package installs are blocked, say so: Profile C.
 3. After installing: `python runtime/detect.py --probe`. Only a real rendered frame counts. Profile A/B may render; **Profile C may prepare and check sources but must never claim or imitate a render, and never swap in another renderer.**
 4. `cd kit && python set_root.py`. `python ../runtime/fonts.py <dir>` then `export CARTOON_FONTS=<dir>`; tell the user that painted signs use stand-in fonts unless they upload the Windows ones (`--user DIR`).

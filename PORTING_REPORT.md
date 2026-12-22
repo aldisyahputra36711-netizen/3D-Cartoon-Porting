@@ -1,5 +1,7 @@
 # Laporan porting dan kompatibilitas
 
+Laporan kronologis: bagian terbawah paling baru. Status ringkas saat ini ada di `CHECKPOINT.md`.
+
 ## Status Tahap 1 (historis, sebelum bpy dipasang; status terkini ada di bagian Sesi 2b)
 
 Profil operasi **C (SOURCE AND EXPORT)**, level Blender **D**: tidak ada executable Blender dan `bpy` belum dipasang. **Belum ada satu pun gambar 3D yang dirender.** Tes 2-7 dari instruksi porting belum dijalankan.
@@ -95,3 +97,8 @@ Diff lengkap: `PORT_CHANGES.diff` (18 file). Kode lain di `kit/` byte-identik de
 - `motion_check.py` tidak mendeteksi gerak kamera bila latar tanpa tekstur: PASS pada latar polos tidak bermakna.
 - `shimmer.py` memberi FAIL palsu saat kamera bergerak di atas tekstur halus; nilai hanya dipakai pada segmen hold. Kode dan ambang asli tidak diubah.
 - Source `kit/` tetap tidak berubah. Belum diuji: kontak/tabrakan, konsistensi bayangan antar-frame, audio pada klip ini.
+
+## Sesi 2d (22 Des 2026): dipindah ke repo git
+
+- Ditambah `CLAUDE.md`, `original/`, `docs/`; `README.md`, `START_HERE.md`, `CHECKPOINT.md` ditulis ulang; checkpoint Tahap 1 pindah ke `docs/history/`.
+- `tests/test_noblender.py`: salinan uji kini mengabaikan `.git` dan `original/`. Tidak ada perubahan di `kit/` atau `runtime/`.

@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = tempfile.mkdtemp(prefix="csk_test_")
 P = os.path.join(T, "proj")
-shutil.copytree(ROOT, P, ignore=shutil.ignore_patterns("__pycache__", "results"))
+shutil.copytree(ROOT, P, ignore=shutil.ignore_patterns("__pycache__", "results", ".git", "original"))
 KIT = os.path.join(P, "kit"); RM = os.path.join(KIT, "rick-match"); ST = os.path.join(RM, "stories", "01-salted-cows")
 ENV = dict(os.environ, CARTOON_FONTS=os.path.join(T, "fonts"), PYTHONDONTWRITEBYTECODE="1")
 RESULTS = []
